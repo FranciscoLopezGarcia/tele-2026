@@ -80,7 +80,8 @@ def emptyNet():
     info('*** Configurando IPs de hosts y gateway\n')
     for i in range(1, cant_sucursales + 1):
         for j in range(1, hosts_por_sucursal + 1):
-            ip_host = j + 1
+            # ultima IP utilizable de la /24 para el ultimo host, decreciendo hacia atras
+            ip_host = 254 - (hosts_por_sucursal - j)
             hosts[i][j - 1].cmd(f'ip addr add 10.0.{i}.{ip_host}/24 dev h{i}_{j}-eth0')
             hosts[i][j - 1].cmd(f'ip route add default via 10.0.{i}.1')
 
